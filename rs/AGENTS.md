@@ -20,13 +20,11 @@ and this file only covers what is specific to this crate.
 | `tests/common/mod.rs` | shared helpers: spec dir, value and failure conversion, the jsonc escape codec, the options cell reader |
 | `README.md` | the crate front page, prose-gated; its `rust` fences are doctests of this crate (see below) |
 
-Crate `tabnas-jsonc`, library `tabnas_jsonc`. The engine (`tabnas`),
-the jsonic grammar (`tabnas-jsonic`, which itself takes `tabnas-json`)
-and the fixture runner (`tabnas-support`, dev only) are **path
-dependencies on sibling checkouts** (`../../parser/rs`,
-`../../jsonic/rs`, `../../json/rs`, `../../support/rs`). All of them
-are on crates.io, but the committed manifest names them by path alone,
-so there is no registry version to fall back on.
+Crate `tabnas-jsonc`, library `tabnas_jsonc`. The engine (`tabnas`, the
+crates.io package `tabnas-parser`), the jsonic grammar (`tabnas-jsonic`,
+which itself takes `tabnas-json`) and the fixture runner
+(`tabnas-support`, dev only) come from **crates.io**, at the versions
+`Cargo.lock` records: no checkout beside this repository is read.
 
 ```bash
 cargo build --all-targets
@@ -36,8 +34,8 @@ cargo fmt
 ```
 
 `make test-rs` from the repository root is the fast loop; `ci/rust/run.sh`
-is the full gate and adds `fmt --check`, the lockfile check and the MSRV
-pin.
+is the full gate and adds `fmt --check`, `--locked` on every command and
+the MSRV pin.
 
 ## The grammar is jsonic text, parsed at install time
 
@@ -173,8 +171,8 @@ the pinned 500-level case and the two cancelled deep cases.
 The TypeScript suite layers `@tabnas/debug` on the plugin and reads the
 grammar back out of `tn.debug.model()`: the rule set, the plugin stack,
 the entry rule, and the rule-reference graph. The Rust debug crate is
-not a dependency of this one, and adding it would put a fifth sibling
-checkout in the path of every `cargo test` here and of `ci/rust/run.sh`,
+not a dependency of this one, and adding it would put a fifth tabnas
+crate in the build of every `cargo test` here and of `ci/rust/run.sh`,
 to assert facts that are not jsonc's to assert. What IS jsonc's is the
 shape of the grammar the plugin leaves behind, and the engine reports
 all of it natively: `the_plugin_adds_no_rules_and_sits_on_jsonic` takes
