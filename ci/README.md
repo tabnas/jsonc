@@ -41,11 +41,11 @@ the live file.
 ## What still lives here
 
 - **`rust/run.sh`** is the Rust gate itself: formatting, build, the
-  shared fixtures, the vendored RFC 8259 corpus, doctests, clippy, and a
-  lockfile check that exempts only the sibling crates' versions, on the
-  MSRV pinned in `rs/Cargo.toml`. `.github/workflows/rust.yml` runs this
-  file and so can you. The workflow clones `tabnas/parser`,
-  `tabnas/json`, `tabnas/jsonic`, and `tabnas/support` beside the
-  checkout, because the crate takes the engine, jsonic, and (for tests)
-  support as path dependencies, and jsonic takes json the same way.
-  `make test-rs` is the fast local loop.
+  shared fixtures, the vendored RFC 8259 corpus, doctests and clippy,
+  each `--locked`, on the MSRV pinned in `rs/Cargo.toml`.
+  `.github/workflows/rust.yml` runs this file and so can you. Every
+  crate comes from crates.io at the version `rs/Cargo.lock` records, and
+  the workflow clones no other repository. Until 10 December 2026 it
+  cloned `tabnas/parser`, `tabnas/json`, `tabnas/jsonic` and
+  `tabnas/support` beside the checkout, for a manifest that took them by
+  path. `make test-rs` is the fast local loop.
